@@ -3,186 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vidriera · Ediciones Los Atlantes</title>
+  <title>Vidriera · Colección PDF y Discos</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181c22;
-      --border: #2c3340;
-      --text: #f3f4f6;
-      --muted: #b3bccb;
-      --gold: #ffd166;
-      --mp: #009ee3;
-      --mp-hover: #007eb5;
-      --tag-libro: #e63946;
-      --tag-disco: #2a9d8f;
+      --bg: #0f1115; --card: #181c22; --border: #2c3340;
+      --text: #f3f4f6; --muted: #b3bccb; --gold: #ffd166;
+      --mp: #009ee3; --libro: #e63946; --disco: #2a9d8f;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 28px 16px 48px;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 24px 16px 48px;
+      background: var(--bg); color: var(--text);
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { margin: 0 0 6px; font-size: 28px; color: var(--gold); }
-    header p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .filtros {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 26px;
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+    .btn-f {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; font-weight: 600; cursor: pointer;
     }
-    .btn-filtro {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-filtro.activo {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 22px;
-    }
+    .btn-f.activo { background: var(--gold); color: #111; border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .card.oculta { display: none; }
-    .card img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      display: block;
-      background: #11151c;
-    }
-    .body { padding: 16px; flex-grow: 1; }
+    .card img { width: 100%; height: 270px; object-fit: cover; display: block; background: #11151c; }
+    .body { padding: 15px; flex-grow: 1; }
     .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 4px;
-      color: #fff;
-      background: var(--tag-libro);
-      margin-bottom: 8px;
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 4px; color: #fff; background: var(--libro); margin-bottom: 8px;
     }
-    .tag.disco { background: var(--tag-disco); }
-    .card h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.25; }
-    .card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .tag.disco { background: var(--disco); }
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.4; }
     .meta { font-size: 12px; color: #9aa5b4; margin-bottom: 10px; }
-    .precio { font-size: 21px; font-weight: 700; color: var(--gold); }
-    .precio small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
-
-    .acciones { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
-    .btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+    .precio { font-size: 20px; font-weight: 700; color: var(--gold); }
+    audio { width: 100%; height: 34px; margin-top: 8px; }
+    .acciones { padding: 0 15px 15px; display: flex; flex-direction: column; gap: 8px; }
+    .btn { display: block; text-align: center; text-decoration: none; padding: 9px; border-radius: 7px; font-weight: 700; font-size: 14px; }
     .btn-mp { background: var(--mp); color: #fff; }
-    .btn-mp:hover { background: var(--mp-hover); }
-    .btn-ghost {
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      font-size: 13px;
-      padding: 8px;
-    }
+    .btn-ghost { color: var(--gold); border: 1px solid var(--gold); font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>Ediciones Los Atlantes · Catálogo PDF</h1>
-      <p>Mar del Plata · Edición Colección 2026</p>
-    </header>
-
     <div class="filtros">
-      <button class="btn-filtro activo" data-filtro="todos">Todos</button>
-      <button class="btn-filtro" data-filtro="novelas">Novelas Playeras</button>
-      <button class="btn-filtro" data-filtro="discos">Discos + Libreto</button>
+      <button class="btn-f activo" data-tipo="todos">Todos</button>
+      <button class="btn-f" data-tipo="libro">Libros PDF (10+)</button>
+      <button class="btn-f" data-tipo="disco">Discos MP3 / WAV (5+)</button>
     </div>
-
-    <main class="grid">
-      <article class="card" data-categoria="novelas">
-        <div>
-          <img src="./assets/portada-nave-403.jpg" alt="Portada ¡La Nave 403 y el Enigma del Apagón!" />
-          <div class="body">
-            <span class="tag">Novela Playera · PDF</span>
-            <h2>¡La Nave 403 y el Enigma del Apagón!</h2>
-            <p>
-              <strong>Evaristo Arístides</strong> · Seis relatos entre Mar del Plata,
-              Sierra de los Padres, Chapadmalal y los pliegues del multiverso.
-            </p>
-            <div class="meta">30 páginas · Lectura estimada: 53 a 72 min</div>
-            <div class="precio">$ 5.000 ARS <small>Descarga digital · 2026</small></div>
-          </div>
-        </div>
-        <div class="acciones">
-          <a class="btn btn-ghost" href="./assets/muestra-nave-403-pags-1-6.pdf" target="_blank" rel="noopener">Leer adelanto (Págs. 1–6)</a>
-          <a class="btn btn-mp" href="TU_LINK_DE_MERCADO_PAGO_403" target="_blank" rel="noopener">Comprar PDF · $ 5.000</a>
-        </div>
-      </article>
-
-      <article class="card" data-categoria="discos">
-        <div>
-          <img src="./assets/portada-disco.jpg" alt="Portada Disco + Libreto PDF" />
-          <div class="body">
-            <span class="tag disco">Disco + Libreto · PDF</span>
-            <h2>Título del Álbum (Edición Digital)</h2>
-            <p>
-              <strong>Don "el puma costero" JuanSon</strong> · Arte de tapa, letras,
-              historia de grabación y enlaces a las pistas.
-            </p>
-            <div class="meta">Libreto PDF + Streaming</div>
-            <div class="precio">$ 5.000 ARS <small>Descarga digital · 2026</small></div>
-          </div>
-        </div>
-        <div class="acciones">
-          <a class="btn btn-ghost" href="TU_LINK_SOUNDCLOUD_O_JAMENDO" target="_blank" rel="noopener">Escuchar adelanto</a>
-          <a class="btn btn-mp" href="TU_LINK_DE_MERCADO_PAGO_DISCO" target="_blank" rel="noopener">Obtener Edición · $ 5.000</a>
-        </div>
-      </article>
-    </main>
+    <main class="grid" id="grid"></main>
   </div>
 
   <script>
-    const botones = document.querySelectorAll(".btn-filtro");
-    const tarjetas = document.querySelectorAll(".card");
-    botones.forEach((btn) => {
+    let items = [];
+    let filtroActual = "todos";
+
+    const grid = document.getElementById("grid");
+
+    function render() {
+      const visibles = items.filter(i => filtroActual === "todos" || i.tipo === filtroActual);
+      grid.innerHTML = visibles.map(item => `
+        <article class="card">
+          <div>
+            <img src="${item.portada}" alt="${item.titulo}" />
+            <div class="body">
+              <span class="tag ${item.tipo === "disco" ? "disco" : ""}">${item.formato}</span>
+              <h2>${item.titulo}</h2>
+              <p><strong>${item.autor}</strong></p>
+              <div class="meta">${item.detalle}</div>
+              <div class="precio">$ ${Number(item.precio).toLocaleString("es-AR")} ARS</div>
+              ${item.audioPreview ? `<audio controls preload="none" src="${item.audioPreview}"></audio>` : ""}
+            </div>
+          </div>
+          <div class="acciones">
+            ${item.muestraUrl ? `<a class="btn btn-ghost" href="${item.muestraUrl}" target="_blank" rel="noopener">${item.muestraTexto || "Ver muestra"}</a>` : ""}
+            <a class="btn btn-mp" href="${item.pagoUrl}" target="_blank" rel="noopener">Comprar · $ ${Number(item.precio).toLocaleString("es-AR")}</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".btn-f").forEach(btn => {
       btn.addEventListener("click", () => {
-        botones.forEach((b) => b.classList.remove("activo"));
+        document.querySelectorAll(".btn-f").forEach(b => b.classList.remove("activo"));
         btn.classList.add("activo");
-        const filtro = btn.dataset.filtro;
-        tarjetas.forEach((card) => {
-          card.classList.toggle("oculta", filtro !== "todos" && card.dataset.categoria !== filtro);
-        });
+        filtroActual = btn.dataset.tipo;
+        render();
       });
     });
+
+    fetch("./catalogo.json")
+      .then(r => r.json())
+      .then(data => { items = data; render(); });
   </script>
 </body>
 </html>
